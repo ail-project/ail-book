@@ -1,0 +1,38 @@
+---
+title: Correlations and Relationships
+lightbox: true
+---
+
+Use **Correlations** to explore how objects are connected in AIL. In the Harbor Notes reports, both items connect to the same extracted CVE. Use **Relationships** to inspect a named connection with a direction, such as a web redirect. This exercise uses the two fictional Quick Start reports and the Harbor Notes training page. The screenshots use AIL v7.2. [Quick Start reports](../quick-start/index.qmd#submit-two-reports) · [Crawlers and Captures](../crawlers-captures/index.qmd)
+
+## Follow a shared CVE from one report to another
+
+1. Open Training report A from your submitted items and select **Correlations Graph**. [Find submitted items by tag](../search-objects-tags/index.qmd#find-submitted-items-by-tag)
+2. In **Include object types**, select **Clear**, then select **CVE** and **Item**. Set **Correlation depth** to **Direct · 1 step** and select **Apply**. The graph shows the orange starting item and its direct connection to `CVE-2099-12345`.
+3. Keep the same object types, change **Correlation depth** to **2 steps**, and select **Apply**. The graph now reaches Training report B through the CVE. Check **Loaded** below the graph for the number of objects returned.
+
+![The two-step correlation graph shows two item nodes connected through one CVE node.](figures/two-step-correlations.png)
+
+4. Select **Objects list**. Find the second item by its ID, using the starting item’s ID above the graph for comparison. Double-click the second item’s row to select and center its node.
+5. Close **Objects list**, then double-click the selected node in the graph. The original item opens in a new tab. Check that it contains Training report B and the same CVE identifier.
+
+![The Objects list shows the CVE and both report IDs, with the second report selected.](figures/report-objects.png)
+
+## Filter the captured page’s graph to its evidence
+
+Open **Objects → CVE** and search for `CVE-2099-67890`, the identifier from the training web page. At **2 steps**, the graph can include other objects from the captures, such as titles and screenshots. Under **Include object types**, select **Clear**, select **CVE** and **Item**, and apply the filters. The graph keeps the starting CVE and shows the captured items where it appeared. Use **Objects list** to check the item IDs. [Look up an extracted CVE](../search-objects-tags/index.qmd#look-up-an-extracted-cve)
+
+## Read the direction of a redirect
+
+Set up an HTTP 302 on a training host you control that points to `harbor-notes.html` on a different training host. Submit the redirect URL using the automated web crawl settings from **Crawlers and Captures**, with **Link depth** set to **0**. The screenshots show two addresses on an isolated training server. [Submit one crawl](../crawlers-captures/index.qmd#submit-one-crawl)
+
+1. After processing finishes, search for the redirect’s **starting host** under **Crawlers → Search domains → Domain name**. On its domain page, select **Show Redirect Relationships**. In **Relationship depth**, choose **Direct · 1 step** and select **Apply**.
+2. Follow the arrows away from the orange starting host. AIL records `redirects-to` links from that host to the destination host and to the saved destination item. Hover an arrow to see its relationship type.
+
+![The redirect graph shows arrows from the starting host to the destination host and captured item.](figures/redirect-relationships.png)
+
+3. Select **Objects list → Edges** to read the direction in the table. In the example, **From** is `127.0.0.2` and **To** is either `127.0.0.1` or the saved item ID. Both rows show `redirects-to` under **Relationship**.
+
+![The Edges table shows the From and To columns for two redirects-to relationships.](figures/redirect-edges.png)
+
+Open the destination host from the crawler dashboard and check the captured URL and HTML. The saved page should contain `CVE-2099-67890` and the Harbor Notes bulletin. [Open the saved capture](../crawlers-captures/index.qmd#open-the-saved-capture)

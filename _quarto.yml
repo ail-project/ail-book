@@ -20,6 +20,7 @@ book:
     - data-sources-feeders/index.qmd
     - investigations-misp-export/index.qmd
     - crawlers-captures/index.qmd
+    - correlations-relationships/index.qmd
 
 format:
   html:
