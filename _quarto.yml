@@ -1,0 +1,22 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: AIL Book
+  author: The AIL Project
+  output-file: ail-book
+  site-url: https://ail-project.github.io/ail-book/
+  repo-url: https://github.com/ail-project/ail-book
+  repo-branch: main
+  repo-actions: [edit, issue]
+  search: true
+  downloads: [pdf, epub]
+  chapters:
+    - index.qmd
+
+format:
+  html:
+    toc: true
+  typst: default
+  epub: default

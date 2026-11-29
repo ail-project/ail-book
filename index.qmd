@@ -1,0 +1,5 @@
+---
+title: Welcome
+---
+
+The AIL Book is the user guide for the [AIL Framework](https://www.ail-project.org/), an open-source platform for analysing unstructured data.
