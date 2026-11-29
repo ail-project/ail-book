@@ -15,6 +15,7 @@ book:
   chapters:
     - index.qmd
     - quick-start/index.qmd
+    - search-objects-tags/index.qmd
 
 format:
   html:

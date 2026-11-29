@@ -23,6 +23,16 @@ Start an AIL training instance and give the learner a **User** account. From the
 
 The script creates an empty **AIL Book practice investigation** in the learner's organisation. If the record already exists, the script reports its ID. Use a fresh training organisation for a group that needs its own empty investigation.
 
+## Prepare the global search exercise
+
+Enable Meilisearch in the training instance and start AIL with the feeder importer and indexer running. From the AIL Framework checkout, queue three fictional Matrix messages with the fixture script. [AIL indexer setup](https://github.com/ail-project/ail-framework/blob/v7.2/HOWTO.md#indexer)
+
+```sh
+./AILENV/bin/python /path/to/ail-book/search-objects-tags/fixtures/seed-chat.py
+```
+
+Wait for the **AIL Book Search Training** conversation to appear under **Chats → Matrix** and for AIL to index its messages. If Matrix is new to the training instance, restart AIL after the import so the search service recognises the Matrix scope. In **Search**, clear the selected scopes, select **Matrix** under **Chats**, and search for `lighthouse` to confirm that both exercise matches are visible.
+
 ## Add a chapter
 
 Create `chapter-name/index.qmd` and add it to `book.chapters` in `_quarto.yml`. Save the chapter's screenshots in `chapter-name/figures/` and reference them with relative paths such as `figures/dashboard.png`. Give each screenshot descriptive alternative text.

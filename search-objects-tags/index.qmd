@@ -1,0 +1,32 @@
+---
+title: Search, Objects, and Tags
+lightbox: true
+---
+
+In AIL, **Tags** finds objects by their labels, **Objects** lets you look up structured values, and **Search** finds text across indexed sources. The screenshots use AIL v7.2. Use the two fictional reports you submitted in the [Quick Start](../quick-start/index.qmd) for the first two exercises.
+
+## Find submitted items by tag
+
+1. Select **Tags** in the navigation bar and open **Search Items by Tags**.
+2. In the tag field, type `infoleak:submission` and select `infoleak:submission="manual"` from the suggestions. Click outside the suggestions to close them, then select **Search Items**.
+3. Scroll to the results table and look for item IDs beginning with `ail-book-quickstart/`. Enter that prefix in the table’s **Search** box to narrow the displayed rows. Select an item ID to open the report and check the text it contains.
+
+![Tag search results showing the two Quick Start reports with the manual-submission tag.](figures/tagged-items.png)
+
+## Look up an extracted CVE
+
+1. Select **Objects** in the navigation bar, then **CVE** in the sidebar.
+2. Enter `CVE-2099-12345` in **CVE ID** and select the magnifying glass in **CVE Search**.
+3. The graph opens with the CVE as the starting object and both submitted items connected to it. Select **Objects list** to see the IDs of the loaded objects, or double-click either item node in the graph to reopen the report. The two links show where the same identifier appeared in the data AIL processed.
+
+![The CVE correlation view shows the two Quick Start items connected to CVE-2099-12345.](figures/cve-object.png)
+
+## Search chat messages by keyword and date
+
+This exercise uses an AIL instance with Meilisearch enabled and the fictional Matrix messages loaded. [Training instance setup](https://github.com/ail-project/ail-book#prepare-the-global-search-exercise) · [AIL indexer setup](https://github.com/ail-project/ail-framework/blob/v7.2/HOWTO.md#indexer)
+
+1. Select **Search** in the navigation bar. Select **None** beside **Search scope** to clear the default selection, then select **Matrix** under **Chats**.
+2. Enter `lighthouse` and select **Search**. Look for two messages from the **AIL Book Search Training** conversation, dated 21 and 22 April 2026.
+3. Open **More filters**. Set **First seen (from)** and **Last seen (to)** to **22 April 2026**, then select **Search** again. The two exercise matches narrow to the 22 April message. Select the result to open the message in its conversation.
+
+![Global search scoped to Matrix and 22 April 2026 shows a single match for lighthouse.](figures/global-search.png)
