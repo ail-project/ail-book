@@ -3,3 +3,5 @@ title: Welcome
 ---
 
 The AIL Book is the user guide for the [AIL Framework](https://www.ail-project.org/), an open-source platform for analysing unstructured data.
+
+Follow the [Quick Start](quick-start/index.qmd) to submit your first item and build an investigation.

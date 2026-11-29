@@ -1,0 +1,58 @@
+---
+title: Quick Start
+lightbox: true
+---
+
+Turn two short reports into an investigation in AIL. You’ll submit and tag the reports, find the reference they share, and download the investigation as a MISP event JSON file.
+
+The exercise uses **AIL v7.2** and an account with the **User** role. Use a training instance. The reports and the CVE identifier are fictional. [AIL user roles](https://github.com/ail-project/ail-framework/blob/v7.2/doc/README.md#users_roles)
+
+## Submit two reports
+
+1. Sign in and select **Submit** in the navigation bar, then select **Submit a text**.
+2. Enter `ail-book-quickstart` in **Source**. If your instance offers the `tlp:clear` taxonomy tag, type it into **Optional Tags** and select the suggestion. AIL also applies `infoleak:submission="manual"` to each submission.
+3. Paste Report A and select **Submit Item**.
+
+```text
+Training report A
+A help-desk ticket mentions CVE-2099-12345 in the fictional Harbor Notes product.
+```
+
+![The Submit Item form with Submit a text selected, the TLP tag applied, and Report A filled in.](figures/submit-text.png)
+
+Wait for **Success**. The item link in the result opens its details in a new tab. Select **Success** to close the result, then repeat the same steps for Report B.
+
+```text
+Training report B
+An inventory note mentions CVE-2099-12345 in the fictional Harbor Notes product.
+```
+
+![The completed submission dialog shows one submitted item and the Submitted Items link.](figures/submission-complete.png)
+
+## Find the shared reference
+
+From the second submission result, select **Submitted Items** to list items with the manual-submission tag. Look for item IDs beginning with `ail-book-quickstart/`. Open either item and select **Correlations Graph**. Processing runs in the background, so reload the graph if the CVE is still missing.
+
+Set **Correlation depth** to **2 steps** and select **Apply**. The graph shows the starting item, the extracted `CVE-2099-12345` object, and the other item connected to it. Double-click an item node to open it. The connection comes from the same text reference appearing in both reports.
+
+![The correlation graph shows two submitted items linked through the shared CVE object.](figures/correlation.png)
+
+## Add the reports to an investigation
+
+::: {.callout-note}
+In AIL v7.2, **Create Investigation** can return **Internal Server Error** when Galaxy tags are empty. If you encounter this error, use a practice investigation available under **Investigations → My Organisation**. The screenshots use a pre-created training investigation.
+:::
+
+1. Open **Investigations** and choose an existing practice investigation. To create one, select **Create Investigation**, set **Investigation name** to `AIL Book practice investigation` and **View Level** to **My Organisation**, and keep the default date and **Initial** analysis status. Select **Create Investigation** to save it.
+2. On Report A’s item page, select **Add to investigation**. Search for the practice investigation and select the suggestion. Enter `Fictional training report A.` in **Comment** and select **Add to Investigations**. Repeat for Report B with `Fictional training report B.` as the comment.
+3. Reopen the investigation and check that its object table contains both items. Open the items from the table to verify that they contain different reports.
+
+![The Add Object to Investigation dialog with the practice investigation selected.](figures/add-to-investigation.png)
+
+![The practice investigation with two items listed in its object table.](figures/investigation.png)
+
+## Download a MISP event
+
+On the investigation page, select **Export as Event**. Keep **Export to MISP Instance** off so that **JSON Export** is selected, then select **Export as Event** inside the panel. The browser downloads an `ail_export_*.json` file. Open it in a text editor and check that `Event.info` contains the investigation name and `Event.Object` contains two objects.
+
+![The event export panel with JSON Export selected and the Export as Event button visible.](figures/export-event.png)
