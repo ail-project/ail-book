@@ -21,12 +21,12 @@ In AIL, **Tags** finds objects by their labels, **Objects** lets you look up str
 
 ![The CVE correlation view shows the two Quick Start items connected to CVE-2099-12345.](figures/cve-object.png)
 
-## Search chat messages by keyword and date
+## Search Telegram messages by keyword and date
 
-This exercise uses an AIL instance with Meilisearch enabled and the fictional Matrix messages loaded. [Training instance setup](https://github.com/ail-project/ail-book#prepare-the-global-search-exercise) · [AIL indexer setup](https://github.com/ail-project/ail-framework/blob/v7.2/HOWTO.md#indexer)
+This exercise uses an AIL instance with Meilisearch enabled and the fictional Telegram messages loaded. [Training instance setup](https://github.com/ail-project/ail-book#prepare-the-global-search-exercise) · [AIL indexer setup](https://github.com/ail-project/ail-framework/blob/v7.2/HOWTO.md#indexer)
 
-1. Select **Search** in the navigation bar. Select **None** beside **Search scope** to clear the default selection, then select **Matrix** under **Chats**.
+1. Select **Search** in the navigation bar. Select **None** beside **Search scope** to clear the default selection, then select **Telegram** under **Chats**.
 2. Enter `lighthouse` and select **Search**. Look for two messages from the **AIL Book Search Training** conversation, dated 21 and 22 April 2026.
 3. Open **More filters**. Set **First seen (from)** and **Last seen (to)** to **22 April 2026**, then select **Search** again. The two exercise matches narrow to the 22 April message. Select the result to open the message in its conversation.
 
-![Global search scoped to Matrix and 22 April 2026 shows a single match for lighthouse.](figures/global-search.png)
+![Global search scoped to Telegram and 22 April 2026 shows a single match for lighthouse.](figures/global-search.png)

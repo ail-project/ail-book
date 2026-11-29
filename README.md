@@ -25,13 +25,13 @@ The script creates an empty **AIL Book practice investigation** in the learner's
 
 ## Prepare the global search exercise
 
-Enable Meilisearch in the training instance and start AIL with the feeder importer and indexer running. From the AIL Framework checkout, queue three fictional Matrix messages with the fixture script. [AIL indexer setup](https://github.com/ail-project/ail-framework/blob/v7.2/HOWTO.md#indexer)
+Enable Meilisearch in the training instance and start AIL with the feeder importer and indexer running. From the AIL Framework checkout, queue three fictional Telegram messages with the fixture script. [AIL indexer setup](https://github.com/ail-project/ail-framework/blob/v7.2/HOWTO.md#indexer)
 
 ```sh
 ./AILENV/bin/python /path/to/ail-book/search-objects-tags/fixtures/seed-chat.py
 ```
 
-Wait for the **AIL Book Search Training** conversation to appear under **Chats → Matrix** and for AIL to index its messages. If Matrix is new to the training instance, restart AIL after the import so the search service recognises the Matrix scope. In **Search**, clear the selected scopes, select **Matrix** under **Chats**, and search for `lighthouse` to confirm that both exercise matches are visible.
+Wait for the **AIL Book Search Training** conversation to appear under **Chats → Telegram** and for AIL to index its messages. If Telegram is new to the training instance, restart AIL after the import so the search service recognises the Telegram scope. In **Search**, clear the selected scopes, select **Telegram** under **Chats**, and search for `lighthouse` to confirm that both exercise matches are visible.
 
 ## Add a chapter
 

@@ -1,4 +1,4 @@
-"""Queue the fictional Matrix messages for the AIL Book search exercise."""
+"""Queue the fictional Telegram messages for the AIL Book search exercise."""
 
 import base64
 from datetime import datetime
@@ -29,20 +29,19 @@ def main():
         timestamp = int(datetime.fromisoformat(sent_at).timestamp())
         data = base64.b64encode(gzip.compress(content.encode("utf-8"), mtime=0)).decode("ascii")
         add_json_feeder_to_queue({
-            "source": "ail_feeder_matrix",
+            "source": "ail_feeder_telegram",
             "timestamp": timestamp,
             "data": data,
             "meta": {
                 "type": "message",
-                "id": f"$ail-book-search-{ordinal}",
+                "id": str(ordinal),
                 "date": {"timestamp": timestamp},
                 "network": "ail-book-training",
-                "address": "matrix.example.org",
-                "chat": {"id": "!ail-book-search:matrix.example.org", "name": "AIL Book Search Training"},
-                "sender": {"id": "@learner:matrix.example.org", "firstname": "Training Analyst"},
+                "chat": {"id": "-1009000000042", "name": "AIL Book Search Training"},
+                "sender": {"id": "9000000000042", "username": "ail_book_demo_learner", "firstname": "Training Analyst"},
             },
         })
-    print(f"Queued {len(MESSAGES)} fictional Matrix messages for AIL to import and index.")
+    print(f"Queued {len(MESSAGES)} fictional Telegram messages for AIL to import and index.")
 
 
 if __name__ == "__main__":
