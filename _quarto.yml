@@ -19,6 +19,7 @@ book:
     - trackers-retro-hunt/index.qmd
     - data-sources-feeders/index.qmd
     - investigations-misp-export/index.qmd
+    - crawlers-captures/index.qmd
 
 format:
   html:

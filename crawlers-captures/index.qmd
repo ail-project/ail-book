@@ -1,0 +1,45 @@
+---
+title: Crawlers and Captures
+lightbox: true
+---
+
+Use an automated crawl to preserve a web page in AIL. In this exercise, Lacus captures a fictional Harbor Notes bulletin. You’ll open the saved screenshot and HTML, find the CVE identifier in the page, and add it to the Quick Start investigation. The AIL screenshots use v7.2. [Quick Start](../quick-start/index.qmd)
+
+## Prepare the training instance
+
+Ask your AIL administrator to install Lacus with its Playwright browsers and start Lacus and the AIL crawler worker. In AIL, the administrator opens **Crawlers → Crawler settings → Edit Lacus Settings**, enters the reachable **Lacus Server URL**, and selects **Edit Lacus**. Check that **AIL Lacus Crawler** shows **Connected**. [Lacus installation](https://github.com/ail-project/lacus#install-guide) · [AIL crawler setup](https://github.com/ail-project/ail-framework/blob/v7.2/HOWTO.md#crawler)
+
+Serve `harbor-notes.html` from a training web server you control. Use an HTTP or HTTPS URL that Lacus can reach and your crawler’s network policy allows. The screenshots use an isolated local training server. Sign in to AIL with the **User** account from the Quick Start. [Download the sample web page](https://raw.githubusercontent.com/ail-project/ail-book/main/crawlers-captures/fixtures/harbor-notes.html)
+
+## Submit one crawl
+
+1. Open **Crawlers → New Capture** and select **Automated crawl**. In **Domain or URL**, enter the full URL of your copy of `harbor-notes.html`.
+2. Set **Link depth** to **0** to capture the submitted page without following links.
+3. Open **Capture options**. Set **Proxy** to **Web (direct)** and enable **Screenshot**. Clear **HAR** and **Run JavaScript** for this static page. Keep **Repeat this crawl** off.
+4. Check the **Capture summary** for **HTML**, **Screenshot**, and **Web (direct)**. Select **Send to crawler** and wait for **Crawl submitted**.
+
+![The New capture form shows Automated crawl, the training URL, link depth zero, and a screenshot over a direct web connection.](figures/new-capture.png)
+
+## Follow capture activity
+
+Return to **Crawlers** and look for the training host under **Capture activity**. The table can show **Queued**, **Running**, and **Awaiting processing** as Lacus captures the page and AIL processes the result. A short crawl can move through these states between dashboard refreshes. The row leaves the table when processing finishes.
+
+![The Capture activity table shows the training host queued on the Web network.](figures/capture-activity.png)
+
+## Open the saved capture
+
+On the crawler dashboard, open **Search domains → Domain name** and search for the training host. Open its record if the search shows a list. On the domain page, select the capture timestamp in **Domain History** if needed, then open the `harbor-notes.html` URL in the **Capture** table.
+
+The captured item opens in a new tab. Its **Crawler** section shows the URL and stored screenshot. Select **Reveal** to view the training screenshot clearly. The **Content** tab contains the captured HTML.
+
+![The captured item’s Crawler section shows the training URL and the saved screenshot of the Harbor Notes bulletin.](figures/saved-capture.png)
+
+If **Capture** shows **Domain DOWN**, check that Lacus can reach the training URL and has its Playwright browsers installed. Submit the crawl again once the issue is resolved.
+
+## Add the extracted CVE to an investigation
+
+1. In the captured item, find `CVE-2099-67890` in **Extracted Indicators**. Select the value to jump to the matching text in **Content**.
+2. Open **Objects → CVE** and search for `CVE-2099-67890`. Open **Objects list** on the correlation graph to check that the captured item is connected to the CVE. [CVE lookup walkthrough](../search-objects-tags/index.qmd#look-up-an-extracted-cve)
+3. In the CVE’s **Object details**, select **Investigations**. Choose **AIL Book practice investigation**, enter `Identifier extracted from the Harbor Notes training capture.` in **Comment**, and select **Add to Investigations**. Reopen the case and check for the CVE and its comment in the **Objects** table. [Investigations walkthrough](../investigations-misp-export/index.qmd#review-the-source-reports-and-add-the-cve)
+
+![The captured item lists CVE-2099-67890 under Extracted Indicators.](figures/extracted-cve.png)
