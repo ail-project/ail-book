@@ -1,0 +1,48 @@
+---
+title: Investigations and MISP Export
+lightbox: true
+---
+
+An investigation brings source material, extracted objects, and analyst comments together. In this exercise, you’ll add the shared `CVE-2099-12345` object to the two fictional Harbor Notes reports, then review two MISP exports. Use your **User** account and the **AIL Book practice investigation** from the Quick Start. The AIL screenshots use v7.2. [Quick Start](../quick-start/index.qmd)
+
+## Review the source reports and add the CVE
+
+1. Select **Objects → CVE**, search for `CVE-2099-12345`, and select the magnifying glass. The graph opens with the CVE as the starting object. Open **Objects list** to find the two `ail-book-quickstart/` item IDs connected to it. [CVE lookup walkthrough](../search-objects-tags/index.qmd#look-up-an-extracted-cve)
+2. Open **Investigations → AIL Book practice investigation**. Open each item in its **Objects** table and check the text. Report A contains the help-desk reference and Report B contains the inventory reference. If either item is missing, find it by its ID in **Tags → Search Items by Tags** and add it to the practice investigation with a short **Comment**. [Find submitted items by tag](../search-objects-tags/index.qmd#find-submitted-items-by-tag) · [Add the reports to an investigation](../quick-start/index.qmd#add-the-reports-to-an-investigation)
+3. Return to the CVE page. Open **Object details** if it’s collapsed and select **Investigations**. Choose **AIL Book practice investigation**, enter `Shared identifier extracted from both fictional reports.` in **Comment**, and select **Add to Investigations**.
+4. Reopen the investigation. Confirm the **Objects** table shows two `item` rows and one `cve` row. The two reports contain a common reference to a fictional identifier.
+
+![The investigation’s Objects table shows the two reports and the shared CVE, with a comment on each row.](figures/investigation-objects.png)
+
+## Review the full investigation event
+
+On the investigation page, select **Export as Event**. Keep **JSON Export** selected and select **Export as Event** inside the panel. Open the downloaded `ail_export_*.json` in a text editor and check the event before sharing it.
+
+| Look in the JSON | What to expect for this exercise |
+|---|---|
+| `Event.info` | `AIL Book practice investigation` |
+| `Event.Object` | Two `ail-leak` objects for the reports and one `vulnerability` object for the CVE |
+| `Attribute` in each `ail-leak` object | A `raw-data` attachment containing a compressed copy of the original report |
+| `ObjectReference` in the `vulnerability` object | Two `extracted-from` references, one to each report object |
+
+Each `raw-data` attachment contains the entire original item. Review attachments before sharing the event. Add any case context the recipient needs to the event in MISP.
+
+## Export the CVE on its own
+
+1. Return to the `CVE-2099-12345` page and select **Actions → Export object**. AIL opens **MISP Exporter** in a new tab with the CVE staged in the list.
+2. Set **Lvl** on the CVE row to **0** to export that object by itself. **Lvl** controls how far AIL follows correlations when collecting objects. Check that the CVE is the only object ID in the list.
+3. Keep **JSON Export** selected and select **Export Objects**. In the downloaded event, check for one `vulnerability` object under `Event.Object` with an `id` attribute whose value is `CVE-2099-12345`.
+
+![MISP Exporter shows the CVE staged at level zero with JSON Export selected.](figures/misp-export-selection.png)
+
+## Send the reviewed selection to a training MISP instance
+
+Use a training MISP instance and a MISP API key from an account that can create events there. In AIL, open **Settings → My Profile → Add MISP Account**. Enter the instance’s **URL** and **API Key**. Use `Training MISP` as the **Description** and select **Submit**.
+
+1. Stage the CVE again from **Actions → Export object** and set **Lvl** to **0**. Exporting the JSON clears the staged list.
+2. Enable **Export to MISP Instance** and select your training instance under **MISP Account**. Set **Event Info** to `AIL Book training CVE review`. Set **Distribution** to **Your organisation only**, **Threat Level** to **Undefined**, and **Analysis** to **Ongoing**. Leave **Publish Event** unchecked.
+3. Select **Export Objects**, follow the **MISP Event Created** link, and check that the event is unpublished and contains the one `vulnerability` object with `CVE-2099-12345`.
+
+![The AIL export form shows the training MISP account, organisation-only distribution, and Publish Event unchecked.](figures/misp-export-settings.png)
+
+![The event in MISP contains one vulnerability object with the identifier CVE-2099-12345.](figures/training-misp-event.png)

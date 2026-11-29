@@ -18,6 +18,7 @@ book:
     - search-objects-tags/index.qmd
     - trackers-retro-hunt/index.qmd
     - data-sources-feeders/index.qmd
+    - investigations-misp-export/index.qmd
 
 format:
   html:
