@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>urn:uuid:dc5bf152-7d91-49e6-883a-c34d071e8dfa</id>
+  <title>AIL Book Harbor Bulletin</title>
+  <updated>2026-04-22T09:00:00Z</updated>
+  <author><name>AIL Book Training</name></author>
+  <entry>
+    <id>https://example.org/ail-book/harbor-briefing</id>
+    <title>Harbor practice briefing</title>
+    <link href="https://example.org/ail-book/harbor-briefing"/>
+    <updated>2026-04-22T09:00:00Z</updated>
+    <content type="text">The quaybulletin practice briefing starts at 09:00 UTC.</content>
+  </entry>
+  <entry>
+    <id>https://example.org/ail-book/harbor-reminder</id>
+    <title>Training room reminder</title>
+    <link href="https://example.org/ail-book/harbor-reminder"/>
+    <updated>2026-04-22T08:00:00Z</updated>
+    <content type="text">Bring the fictional harbor checklist to the exercise.</content>
+  </entry>
+</feed>

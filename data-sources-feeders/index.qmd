@@ -1,0 +1,78 @@
+---
+title: Data Sources and Feeders
+lightbox: true
+---
+
+An AIL feeder reads data from an external source and sends records to the AIL API. The **FeederImporter** and AIL's processing modules then turn those records into objects. The objects depend on the feeder. For example, the Telegram feeder produces chat messages, and the Atom/RSS feeder in this chapter produces text items. [AIL feeder list](https://github.com/ail-project/ail-framework/blob/v7.2/doc/README.md#ail_feeders)
+
+| When you want to bring in | Start with |
+|---|---|
+| A text sample or file you already have | **Submit** in AIL. [Quick Start](../quick-start/index.qmd#submit-two-reports) |
+| Entries from a publication | [Atom/RSS feeder](https://github.com/ail-project/ail-feeder-atom-rss) |
+| Messages from a Telegram chat | [Telegram feeder](https://github.com/ail-project/ail-feeder-telegram) |
+
+## Prepare the exercise
+
+Use a local AIL v7.2 training instance with its normal processing services running and an account with the **User** role. You also need Git, Python 3 with `venv`, and `redis-server`. Run AIL and the feeder on the same machine for this exercise. The feeder revision used here skips TLS certificate verification when it connects to AIL.
+
+In **Hunting → Create New Tracker**, select **Word**, enter `quaybulletin` as the **Tracked value**, set **View level** to **My User**, and select **Create tracker**. Create it before running the import so it can match a newly processed entry. [Word tracker walkthrough](../trackers-retro-hunt/index.qmd#create-a-word-tracker)
+
+## Serve the sample feed
+
+Save the fictional sample as `harbor-bulletin.atom`. It has two entries. Only the practice briefing contains `quaybulletin`. [Download the sample Atom feed](https://raw.githubusercontent.com/ail-project/ail-book/main/data-sources-feeders/fixtures/harbor-bulletin.atom)
+
+In the directory containing the sample, start an HTTP server and leave it running.
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Start a separate Redis instance for the feeder's cache in another terminal.
+
+```sh
+redis-server --bind 127.0.0.1 --port 16385 --save ''
+```
+
+## Configure and run the feeder
+
+In a third terminal, install the Atom/RSS feeder in a virtual environment. The example starts with an empty `links.txt` in the fresh checkout because the feeder reads that file even when you supply `--link`.
+
+```sh
+git clone https://github.com/ail-project/ail-feeder-atom-rss.git
+cd ail-feeder-atom-rss
+git checkout --detach 34e1dc0b6bcebc7e31feb907133faeeea583b59c
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt lxml_html_clean
+: > links.txt
+umask 077
+cp etc/ail-feeder-atom-rss.cfg.sample etc/ail-feeder-atom-rss.cfg
+```
+
+In AIL, open **Settings → My Profile** and use **Copy** beside **API Key**. Edit `etc/ail-feeder-atom-rss.cfg`. In `[ail]`, set `url` to your local AIL URL and `apikey` to the copied key. In `[redis]`, set `port` to `16385` and leave `host` as `127.0.0.1` and `db` as `0`. Keep the config file private because it contains the key.
+
+From the feeder directory, run one import against the sample feed.
+
+```sh
+.venv/bin/python bin/feeder.py --verbose \
+  --link http://127.0.0.1:8765/harbor-bulletin.atom
+```
+
+## Verify the import in AIL
+
+Open **Home** and look for `ail_feeder_atom-rss` in the **Feeders** chart. The chart groups activity into 30-second intervals. Refresh after processing and hover over the latest spike to see the count. This example sends three records, one for each entry and one for the feed URL.
+
+![The Feeders chart on Home shows three records processed for the Atom/RSS feeder.](figures/feeders-dashboard.png)
+
+Under **Hunting**, open the `quaybulletin` tracker. Use the date range to include the day you ran the feeder, then select **Show Objects**. Look for one match whose source is `ail_feeder_atom-rss`.
+
+![The quaybulletin tracker finds one item from ail_feeder_atom-rss.](figures/feeder-tracker-match.png)
+
+Open the matching `harbor-briefing.gz` item. In **Item Overview**, check **Source** and then scroll to **Content** to read the practice briefing.
+
+![The imported item shows the Atom/RSS feeder as Source and the fictional briefing in Content.](figures/imported-item.png)
+
+For Atom/RSS items you imported earlier, run a Retro Hunt with `ail_feeder_atom-rss` selected under **Refine item scanning by source**. [Run a Retro Hunt](../trackers-retro-hunt/index.qmd#run-a-retro-hunt)
+
+AIL v7.2's global **Search** covers indexed sources such as crawled pages and chat messages. [Telegram search exercise](../search-objects-tags/index.qmd#search-telegram-messages-by-keyword-and-date)
+
+The feeder caches feed and entry URLs. If a run fails and the next attempt reports that the URL was already processed, add `--nocache` to retry. This can resubmit records AIL already received. When you're done, press **Ctrl+C** in the terminals running the training HTTP server and the feeder's Redis instance.
