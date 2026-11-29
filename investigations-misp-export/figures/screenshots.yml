@@ -1,0 +1,12 @@
+captures:
+  - application: AIL
+    version: v7.2
+    commit: a70891b90834303f5d68f836cc6d020c0ecb1bdb
+    files:
+      - investigation-objects.png
+      - misp-export-selection.png
+      - misp-export-settings.png
+  - application: MISP
+    version: null
+    files:
+      - training-misp-event.png

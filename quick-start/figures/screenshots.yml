@@ -1,0 +1,12 @@
+captures:
+  - application: AIL
+    version: v7.2
+    commit: a70891b90834303f5d68f836cc6d020c0ecb1bdb
+    files:
+      - add-to-investigation.png
+      - correlation.png
+      - export-event.png
+      - investigation.png
+      - practice-investigation.png
+      - submission-complete.png
+      - submit-text.png

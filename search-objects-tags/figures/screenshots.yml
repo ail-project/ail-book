@@ -1,0 +1,8 @@
+captures:
+  - application: AIL
+    version: v7.2
+    commit: a70891b90834303f5d68f836cc6d020c0ecb1bdb
+    files:
+      - cve-object.png
+      - global-search.png
+      - tagged-items.png

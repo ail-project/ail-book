@@ -37,6 +37,8 @@ Wait for **AIL Book Search Training** and **Harbor Notes Training Bulletin** to 
 
 Create `chapter-name/index.qmd` and add it to `book.chapters` in `_quarto.yml`. Save the chapter's screenshots in `chapter-name/figures/` and reference them with relative paths such as `figures/dashboard.png`. Give each screenshot descriptive alternative text.
 
+Record each screenshot in `figures/screenshots.yml`. Group filenames by the application, version, and Git commit used to capture them. Use the exact release tag, such as `v7.2`, and include the commit when available. Use `version: null` if the release could not be verified. When you replace a screenshot, move its filename to the entry for the new capture so each filename appears once.
+
 ## Publishing
 
 GitHub Actions builds all three formats and checks internal links, heading anchors, and image references on pull requests. Successful builds on `main` are deployed to GitHub Pages. The repository's **Settings → Pages → Source** must be set to **GitHub Actions**.
