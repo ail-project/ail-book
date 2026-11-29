@@ -1,0 +1,31 @@
+---
+title: Telegram Chats and Messages
+lightbox: true
+---
+
+Open a Telegram search result in AIL to read the conversation around it. In this exercise, you’ll identify who replied to a Harbor Notes update and trace a forwarded message to its recorded source chat. The walkthrough uses stored fictional messages and screenshots from AIL v7.2. [Training instance setup](https://github.com/ail-project/ail-book#prepare-the-global-search-exercise)
+
+## Read a reply in context
+
+1. Open **Search**. Clear the selected scopes with **None**, select **Telegram** under **Chats**, and search for `lighthouse`. In **More filters**, set **First seen (from)** and **Last seen (to)** to **22 April 2026**, then search again. [Telegram search exercise](../search-objects-tags/index.qmd#search-telegram-messages-by-keyword-and-date)
+2. Select **Lighthouse exercise update** to open the message. Select the numeric chat ID (`-1009000000042`) beside **AIL Book Search Training** to open the conversation. Find the update from `ail_book_demo_learner` on 22 April.
+3. Read the next message, **The review note is now in the handover pack.** It comes from `ail_book_demo_reviewer`. The inset reply preview shows the original sender, update text, and timestamp. Compare it with the update above to see which message the reviewer answered.
+
+![The conversation shows the Lighthouse update and the reviewer’s reply with the quoted original message.](figures/reply-in-context.png)
+
+## Inspect the sender’s account
+
+Select the avatar to the left of the reply. AIL opens the **User account** view for `ail_book_demo_reviewer`. Check the username and numeric **ID** (`9000000000043`). **Username history** shows the usernames AIL has recorded for this account.
+
+![The reviewer’s account overview shows the stored username and numeric account ID.](figures/sender-account.png)
+
+## Follow the recorded source of a forward
+
+1. Return to **AIL Book Search Training**. Find the **Harbor Notes handover** message after the reply. The sender shown on this copy is `ail_book_demo_reviewer`.
+2. Read the **forwarded from** line above the message. Select the numeric chat ID beside **Harbor Notes Training Bulletin** to open that source chat in AIL.
+
+![The forwarded copy shows the reviewer as the sender and links to the Harbor Notes Training Bulletin.](figures/forward-source-link.png)
+
+3. In **Harbor Notes Training Bulletin**, find the earlier message with the same handover text. Check its timestamp and its sender, `ail_book_demo_editor`. The matching text and earlier timestamp let you compare the source post with the later copy.
+
+![The stored source message shows the original handover text and the bulletin editor’s username.](figures/source-message.png)

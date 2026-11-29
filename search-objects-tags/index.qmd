@@ -27,6 +27,6 @@ This exercise uses an AIL instance with Meilisearch enabled and the fictional Te
 
 1. Select **Search** in the navigation bar. Select **None** beside **Search scope** to clear the default selection, then select **Telegram** under **Chats**.
 2. Enter `lighthouse` and select **Search**. Look for two messages from the **AIL Book Search Training** conversation, dated 21 and 22 April 2026.
-3. Open **More filters**. Set **First seen (from)** and **Last seen (to)** to **22 April 2026**, then select **Search** again. The two exercise matches narrow to the 22 April message. Select the result to open the message in its conversation.
+3. Open **More filters**. Set **First seen (from)** and **Last seen (to)** to **22 April 2026**, then select **Search** again. The two exercise matches narrow to the 22 April message. Select the result to open the message, then select the numeric chat ID beside **AIL Book Search Training** to open the conversation.
 
 ![Global search scoped to Telegram and 22 April 2026 shows a single match for lighthouse.](figures/global-search.png)
