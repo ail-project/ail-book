@@ -5,7 +5,7 @@ lightbox: true
 
 Turn two short reports into an investigation in AIL. You’ll submit and tag the reports, find the reference they share, and download the investigation as a MISP event JSON file.
 
-The exercise uses **AIL v7.2** and an account with the **User** role. Use a training instance. The reports and the CVE identifier are fictional. [AIL user roles](https://github.com/ail-project/ail-framework/blob/v7.2/doc/README.md#users_roles)
+The exercise uses **AIL v7.2** and an account with the **User** role. Start with a training instance that has an empty **AIL Book practice investigation** under **Investigations → My Organisation**. The investigation, reports, and CVE identifier are fictional. [Training instance setup](https://github.com/ail-project/ail-book#prepare-the-quick-start-exercise) · [AIL user roles](https://github.com/ail-project/ail-framework/blob/v7.2/doc/README.md#users_roles)
 
 ## Submit two reports
 
@@ -39,13 +39,11 @@ Set **Correlation depth** to **2 steps** and select **Apply**. The graph shows t
 
 ## Add the reports to an investigation
 
-::: {.callout-note}
-In AIL v7.2, **Create Investigation** can return **Internal Server Error** when Galaxy tags are empty. If you encounter this error, use a practice investigation available under **Investigations → My Organisation**. The screenshots use a pre-created training investigation.
-:::
-
-1. Open **Investigations** and choose an existing practice investigation. To create one, select **Create Investigation**, set **Investigation name** to `AIL Book practice investigation` and **View Level** to **My Organisation**, and keep the default date and **Initial** analysis status. Select **Create Investigation** to save it.
+1. Open **Investigations** and find **AIL Book practice investigation** under **My Organisation**. Check that its **Objects** count is **0**.
 2. On Report A’s item page, select **Add to investigation**. Search for the practice investigation and select the suggestion. Enter `Fictional training report A.` in **Comment** and select **Add to Investigations**. Repeat for Report B with `Fictional training report B.` as the comment.
 3. Reopen the investigation and check that its object table contains both items. Open the items from the table to verify that they contain different reports.
+
+![The My Organisation section of the Investigations dashboard lists the practice investigation with zero objects.](figures/practice-investigation.png)
 
 ![The Add Object to Investigation dialog with the practice investigation selected.](figures/add-to-investigation.png)
 

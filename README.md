@@ -13,6 +13,16 @@ quarto render
 
 The render writes searchable HTML, `ail-book.pdf` and `ail-book.epub` to `_book/`. The PDF uses Quarto's bundled Typst engine.
 
+## Prepare the Quick Start exercise
+
+Start an AIL training instance and give the learner a **User** account. From the AIL Framework checkout, run the fixture script with the email address of that account.
+
+```sh
+./AILENV/bin/python /path/to/ail-book/quick-start/fixtures/seed-investigation.py learner@example.org
+```
+
+The script creates an empty **AIL Book practice investigation** in the learner's organisation. If the record already exists, the script reports its ID. Use a fresh training organisation for a group that needs its own empty investigation.
+
 ## Add a chapter
 
 Create `chapter-name/index.qmd` and add it to `book.chapters` in `_quarto.yml`. Save the chapter's screenshots in `chapter-name/figures/` and reference them with relative paths such as `figures/dashboard.png`. Give each screenshot descriptive alternative text.
