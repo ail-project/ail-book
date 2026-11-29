@@ -1,0 +1,62 @@
+---
+title: Trackers and Retro Hunt
+lightbox: true
+---
+
+Trackers check newly processed objects. A Retro Hunt runs a YARA rule against objects AIL has already stored. In this exercise, a word tracker and a YARA tracker both detect a new note. A Retro Hunt then finds that note and one submitted before the trackers existed.
+
+Use an AIL training instance and an account with the **User** role. The screenshots use AIL v7.2. [AIL tracker documentation](https://github.com/ail-project/ail-framework/blob/v7.2/doc/README.md#trackers)
+
+## Submit the earlier note
+
+Select **Submit → Submit a text** and enter `ail-book-hunting` in **Source**. Paste the note below and select **Submit Item**. Wait for **Success**, then open the submitted item. If it is still processing, refresh the item page after a few seconds. [Submitting items in the Quick Start](../quick-start/index.qmd#submit-two-reports)
+
+```text
+Earlier training note
+The harbortraining checklist was available before the trackers were created.
+```
+
+## Create a word tracker
+
+Open **Hunting → Create New Tracker**. In **Tracker type**, select **Word** and enter `harbortraining` as the **Tracked value**. Set **View level** to **My User** and select **Create tracker**.
+
+![The tracker form with Word selected and harbortraining in Tracked value.](figures/word-tracker.png)
+
+## Create a YARA tracker
+
+Open **Hunting → Create New Tracker** again. Select **YARA** as the **Tracker type**. In **YARA rule used by this tracker**, replace the starter rule in the editor with this rule.
+
+```yara
+rule ail_book_harbortraining {
+    strings:
+        $marker = "harbortraining" nocase fullword
+    condition:
+        $marker
+}
+```
+
+The condition matches when `$marker` is present. `nocase` ignores capitalisation, and `fullword` matches the marker as a whole word. Under **Objects to scan**, select **Item** and clear the other object types. Set **View level** to **My User** and select **Create tracker**.
+
+![The live YARA tracker form with the harbortraining rule in the editor.](figures/yara-tracker.png)
+
+## Review the live matches
+
+With both trackers saved, submit a second text item using the same `ail-book-hunting` source.
+
+```text
+New training note
+The harbortraining checklist is ready for analyst review.
+```
+
+After the submission succeeds, open each tracker from **Hunting**. Use the date range to include the submission date, then select **Show Objects**. If processing is still underway, refresh the tracker before checking the results again. Each tracker should show the new note. Open a matching item to read it, then return to the list and choose **Mark as done** when you have reviewed it.
+
+![The word tracker shows one matching item marked as done.](figures/tracker-match.png)
+
+## Run a Retro Hunt
+
+1. Open the YARA tracker and select **Retro Hunt**. AIL copies its rule and selected object types into the task form.
+2. Enter `AIL Book Harbor Training` as the **Retro Hunt name**. Confirm that **Item** is the only selected object type. Under **Refine item scanning by source**, select `ail-book-hunting` to limit the run to the training submissions.
+3. Set **View level** to **My Organisation** and select **Create Retro Hunt Task**. Refresh the task page until it shows **Completed**, then select **Show Objects**.
+4. Open both results and confirm that one contains **Earlier training note** and the other contains **New training note**.
+
+![The Retro Hunt lists both items and shows a preview of the earlier training note.](figures/retro-hunt-results.png)

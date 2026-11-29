@@ -16,6 +16,7 @@ book:
     - index.qmd
     - quick-start/index.qmd
     - search-objects-tags/index.qmd
+    - trackers-retro-hunt/index.qmd
 
 format:
   html:
